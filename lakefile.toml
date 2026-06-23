@@ -1,0 +1,18 @@
+name = "lean-unionfind"
+version = "0.1.0"
+defaultTargets = ["UnionFind"]
+keywords = ["data-structures","union-find","disjoint-sets","formal-verification"]
+
+[[lean_lib]]
+name = "UnionFind"
+
+[[lean_lib]]
+name = "TestVectors"
+
+[[lean_exe]]
+name = "test"
+root = "TestMain"
+
+[[lean_exe]]
+name = "demo"
+root = "DemoMain"

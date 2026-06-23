@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  build-test:
+    name: Build + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          tar -xzf elan.tar.gz && ./elan-init -y --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install toolchain
+        run: elan toolchain install "$(cat lean-toolchain)" && elan default "$(cat lean-toolchain)"
+      - name: lake build
+        run: lake build
+      - name: lake test
+        run: lake exe test
+      - name: Axiom guard
+        run: lake env lean --run scripts/check_axioms.lean
+      - name: lake demo
+        run: lake exe demo
